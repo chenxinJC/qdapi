@@ -48,8 +48,9 @@ func getApi(config QiDianApiConfig) *QiDianApi {
 }
 func init() {
 	api = getApi(configs[0])
-	api2 := getApi(configs[1])
-	fmt.Printf("%v\n", api2.sign)
+	if api2 := getApi(configs[1]); api2 != nil {
+		fmt.Printf("%v\n", api2.Meta())
+	}
 }
 
 func TestConfig(t *testing.T) {

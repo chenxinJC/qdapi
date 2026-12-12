@@ -1,5 +1,15 @@
-
 .DS_Store
 /.idea
 QDapi.zip
 /bin
+
+# 本地编译产物
+qdapi
+qdapi.exe
+myapp
+*.exe
+
+# 抓包/调试残留
+raw_*.json
+adv_dump.json
+probe/

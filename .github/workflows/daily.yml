@@ -2,23 +2,30 @@ name: QDCheckIn
 
 on:
   schedule:
-    - cron: '0 16 * * *'  # 每天凌晨 12:00 UTC 运行
-  workflow_dispatch:  # 手动触发
+    - cron: '0 16 * * *'  # 每天 16:00 UTC（北京时间次日 00:00）
+  workflow_dispatch:      # 手动触发
 
 jobs:
   build-and-run:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Go
-        uses: actions/setup-go@v2
+        uses: actions/setup-go@v5
         with:
-          go-version: '1.23'  # 你可以根据需要调整Go版本
+          go-version: '1.24'
 
-      - name: Build Go project
+      - name: Vet
+        run: go vet ./...
+
+      - name: Build
         run: go build -o myapp ./cmd
 
-      - name: Run Go application
-        run: ./myapp
+      - name: Run (check mode first, non-blocking)
+        continue-on-error: true
+        run: ./myapp -check
+
+      - name: Run tasks
+        run: ./myapp -task 1,2,3,4,5 -interval 15
